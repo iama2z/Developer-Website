@@ -1,0 +1,520 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrew Hogan | Developer & Educator</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #000;
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+        
+        /* Custom Selection */
+        ::selection {
+            background-color: #ef4444; /* Tailwind red-500 */
+            color: white;
+        }
+
+        /* Dot Background */
+        .dot-bg {
+            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Custom Scrollbar for Modals */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+
+        /* Simple Glitch Animation */
+        .glitch-active {
+            transform: translate(4px, -4px);
+        }
+        
+        /* Modal fade in */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-overlay {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        .modal-content-zoom {
+            animation: zoomIn 0.2s ease-out forwards;
+        }
+        .modal-content-slide {
+            animation: slideUp 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body id="top" class="transition-transform duration-75">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md border-b border-neutral-900 z-40">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#top" id="nav-logo" class="font-mono font-bold text-xl tracking-tighter flex items-center gap-2 hover:text-red-500 transition-colors cursor-pointer">
+                <span class="text-red-500">A</span>H_
+            </a>
+            <div class="hidden sm:flex gap-6 font-mono text-sm uppercase">
+                <a href="#lab" class="hover:text-red-500 transition-colors">Lab</a>
+                <a href="#workflow" class="hover:text-red-500 transition-colors">Workflow</a>
+                <button onclick="openContactModal()" class="hover:text-red-500 transition-colors flex items-center gap-2">
+                    <i data-lucide="activity" class="w-4 h-4"></i> Ping
+                </button>
+            </div>
+            <button onclick="openContactModal()" class="sm:hidden text-neutral-400 hover:text-white">
+                <i data-lucide="activity" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-6 max-w-6xl mx-auto dot-bg min-h-[80vh] flex flex-col justify-center">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-red-500/10 text-red-500 rounded-full text-xs font-mono mb-6 uppercase tracking-widest border border-red-500/20">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    Status: Vibe Coding
+                </div>
+                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tighter mb-4 leading-none text-white">
+                    ANDREW<br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neutral-100 to-neutral-500">HOGAN</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-neutral-400 font-light mb-8 max-w-md leading-relaxed">
+                    Educator. Developer. Bridging the gap between physical science and digital spaces through minimalist, purposeful code.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#lab" class="bg-white text-black px-6 py-3 font-mono font-bold text-sm hover:bg-neutral-200 transition-colors uppercase flex items-center gap-2 group">
+                        View The Lab <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noreferrer" class="border border-neutral-700 hover:border-neutral-500 text-white px-6 py-3 font-mono font-bold text-sm transition-colors uppercase flex items-center gap-2">
+                        <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Terminal Output -->
+            <div class="relative">
+                <div class="absolute -inset-1 bg-gradient-to-r from-red-600 to-neutral-800 rounded-sm blur opacity-20"></div>
+                <div class="bg-neutral-900 border border-neutral-700 p-4 font-mono text-sm sm:text-base text-neutral-300 rounded-sm h-40 overflow-hidden relative">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-transparent opacity-50"></div>
+                    <pre class="whitespace-pre-wrap"><span id="typewriter-text"></span><span class="animate-pulse inline-block w-2 h-4 bg-red-500 ml-1 align-middle"></span></pre>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- The Lab (Projects) -->
+    <section id="lab" class="py-24 px-6 border-t border-neutral-900 bg-neutral-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl font-bold uppercase tracking-tight text-white">The_Lab</h2>
+                <div class="h-px bg-neutral-800 flex-grow"></div>
+                <span class="font-mono text-neutral-500 text-sm">01</span>
+            </div>
+
+            <!-- Dynamic Project Grid -->
+            <div id="project-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Projects injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="py-24 px-6 border-t border-neutral-900 bg-black relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15vw] font-bold text-neutral-900/30 whitespace-nowrap pointer-events-none uppercase tracking-tighter">
+            VIBE CODER
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl font-bold uppercase tracking-tight text-white">System_Specs</h2>
+                <div class="h-px bg-neutral-800 flex-grow"></div>
+                <span class="font-mono text-neutral-500 text-sm">02</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <!-- Workflow Card 1 -->
+                    <div class="border border-neutral-800 p-6 bg-neutral-950/80 backdrop-blur">
+                        <div class="flex items-center gap-3 mb-4 text-white">
+                            <i data-lucide="terminal" class="w-5 h-5 text-red-500"></i>
+                            <h3 class="font-mono font-bold uppercase tracking-wider">The Mobile Stack</h3>
+                        </div>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                            Code isn't tied to a desk. My workflow involves maintaining an active SSH tunnel between a Pixelbook and an iPad, allowing for full-stack development from anywhere—whether in the classroom or out in the field.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-black border border-neutral-800 px-3 py-1 text-xs font-mono rounded text-neutral-300">iPad Pro</span>
+                            <span class="bg-black border border-neutral-800 px-3 py-1 text-xs font-mono rounded text-neutral-300">Blink Shell</span>
+                            <span class="bg-black border border-neutral-800 px-3 py-1 text-xs font-mono rounded text-neutral-300">Vim/Nano</span>
+                        </div>
+                    </div>
+
+                    <!-- Workflow Card 2 -->
+                    <div class="border border-neutral-800 p-6 bg-neutral-950/80 backdrop-blur">
+                        <div class="flex items-center gap-3 mb-4 text-white">
+                            <i data-lucide="beaker" class="w-5 h-5 text-red-500"></i>
+                            <h3 class="font-mono font-bold uppercase tracking-wider">Science & Sound</h3>
+                        </div>
+                        <p class="text-neutral-400 text-sm leading-relaxed">
+                            As a science teacher and musician, I approach coding like an experiment. From rendering acoustic data with the Nothing Phone to generating tracks in Suno, the goal is always to make abstract concepts tangible.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Workflow Graphic -->
+                <div class="flex justify-center items-center p-12 border border-neutral-800 bg-neutral-950">
+                    <div class="relative w-full aspect-square max-w-sm rounded-full border border-neutral-800 flex items-center justify-center">
+                        <div class="absolute inset-4 rounded-full border border-neutral-800 animate-[spin_10s_linear_infinite]"></div>
+                        <div class="absolute inset-12 rounded-full border border-dashed border-neutral-700 animate-[spin_15s_linear_infinite_reverse]"></div>
+                        <div class="w-24 h-24 bg-black border border-red-500 flex items-center justify-center z-10 shadow-[0_0_30px_rgba(239,68,68,0.2)]">
+                            <i data-lucide="code" class="w-8 h-8 text-red-500"></i>
+                        </div>
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-black border border-neutral-700 flex items-center justify-center">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-neutral-400"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 bg-black border border-neutral-700 flex items-center justify-center">
+                            <i data-lucide="git-branch" class="w-4 h-4 text-neutral-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-neutral-900 bg-neutral-950">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="font-mono font-bold text-xl tracking-tighter flex items-center gap-2">
+                <span class="text-red-500">A</span>H_
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 font-mono text-sm">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="text-neutral-500 hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="text-neutral-500 hover:text-white transition-colors">LinkedIn</a>
+                <button onclick="openContactModal()" class="text-red-500 hover:text-red-400 transition-colors underline decoration-red-500/30 underline-offset-4">
+                    Init Contact
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm modal-overlay" onclick="closeModals()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-4xl bg-neutral-950 border border-neutral-800 shadow-2xl flex flex-col max-h-[90vh] modal-content-zoom">
+            <!-- Header Bar -->
+            <div class="flex justify-between items-center p-4 border-b border-neutral-800 bg-black">
+                <div class="flex items-center gap-3 text-red-500 font-mono text-sm uppercase tracking-wider">
+                    <i id="pm-icon" data-lucide="box" class="w-5 h-5"></i> <span>Details.exe</span>
+                </div>
+                <button onclick="closeModals()" class="text-neutral-500 hover:text-white hover:rotate-90 transition-all p-1">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="overflow-y-auto p-6 sm:p-10 custom-scrollbar">
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="md:col-span-2 space-y-6">
+                        <div>
+                            <p id="pm-category" class="text-red-500 font-mono text-sm mb-2 uppercase"></p>
+                            <h2 id="pm-title" class="text-4xl sm:text-5xl font-extrabold uppercase tracking-tighter mb-6 text-white"></h2>
+                        </div>
+                        
+                        <div class="prose prose-invert max-w-none">
+                            <p id="pm-desc" class="text-lg text-neutral-300 leading-relaxed font-light mb-6"></p>
+                            <div class="w-12 h-1 bg-red-500 mb-6"></div>
+                            <p id="pm-full" class="text-neutral-400 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8 border-l border-neutral-800 pl-0 md:pl-8 pt-8 md:pt-0">
+                        <div>
+                            <h4 class="font-mono text-white text-sm uppercase mb-4 tracking-wider">Tech Stack</h4>
+                            <ul id="pm-stats" class="space-y-2"></ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-mono text-white text-sm uppercase mb-4 tracking-wider">Key Features</h4>
+                            <ul id="pm-features" class="space-y-3"></ul>
+                        </div>
+
+                        <div class="pt-4 flex flex-col gap-3">
+                            <a id="pm-repo" href="#" class="flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white px-4 py-3 font-mono text-sm transition-colors uppercase w-full">
+                                <i data-lucide="github" class="w-4 h-4"></i> Source Code
+                            </a>
+                            <a id="pm-live" href="#" class="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-3 font-mono text-sm transition-colors uppercase w-full">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal Contact Modal -->
+    <div id="contact-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm modal-overlay" onclick="closeModals()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-2xl bg-black border border-neutral-700 shadow-[0_0_50px_rgba(239,68,68,0.1)] flex flex-col modal-content-slide">
+            <!-- Terminal Header -->
+            <div class="flex justify-between items-center p-3 border-b border-neutral-800 bg-neutral-900">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
+                </div>
+                <div class="font-mono text-xs text-neutral-500">guest@andrewhogan:~</div>
+                <button onclick="closeModals()" class="text-neutral-500 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <div class="p-6 sm:p-8 font-mono text-sm">
+                <div class="text-neutral-400 mb-6">
+                    <p>> EXECUTE contact_protocol.sh</p>
+                    <p>> Enter transmission details below.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-neutral-500 block">VAR_NAME=</label>
+                        <input required type="text" class="w-full bg-neutral-950 border border-neutral-800 p-3 text-white focus:border-red-500 focus:outline-none transition-colors" placeholder='"John Doe"'>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-neutral-500 block">VAR_EMAIL=</label>
+                        <input required type="email" class="w-full bg-neutral-950 border border-neutral-800 p-3 text-white focus:border-red-500 focus:outline-none transition-colors" placeholder='"john@example.com"'>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-neutral-500 block">PAYLOAD=</label>
+                        <textarea required rows="4" class="w-full bg-neutral-950 border border-neutral-800 p-3 text-white focus:border-red-500 focus:outline-none transition-colors resize-none" placeholder='"Your message here..."'></textarea>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 font-mono font-bold transition-colors uppercase flex items-center gap-2 w-full justify-center">
+                            <i data-lucide="send" class="w-4 h-4"></i> Transmit Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- DATA ---
+        const PROJECTS = [
+            {
+                id: 1,
+                title: 'THE QUEST BOARD',
+                category: 'Firebase / React',
+                description: 'A household gamification platform. Turns chores and daily tasks into an RPG-style quest log with real-time Firebase syncing.',
+                iconName: 'zap',
+                stats: ['Auth', 'Firestore', 'Real-time'],
+                fullDetails: "The Quest Board was born out of a need to make daily household management engaging. By treating chores as 'quests' with experience points and rewards, it taps into basic gamification principles. The backend heavily relies on Firebase Firestore for real-time state synchronization across all family devices, ensuring that when a quest is marked 'complete' on an iPad, the main household display updates instantly.",
+                features: ["Real-time NoSQL Database Sync", "Role-based Access (Quest Givers vs. Adventurers)", "Progressive Web App (PWA) capabilities"],
+                repo: "#",
+                live: "#"
+            },
+            {
+                id: 2,
+                title: 'GLYPH DECIBEL METER',
+                category: 'Hardware Integration',
+                description: 'An acoustic measurement tool that hooks into the Nothing Phone Glyph interface to provide visual feedback for ambient classroom noise levels.',
+                iconName: 'smartphone',
+                stats: ['Audio API', 'Glyph SDK', 'Physics'],
+                fullDetails: "As a science educator, I wanted a way to visually demonstrate sound intensity to my students without just pointing to numbers on a screen. This app accesses the Web Audio API to measure ambient room noise and translates those decibel readings into brightness and sequence commands for the Nothing Phone's rear LED Glyph interface. It acts as a perfect silent 'volume manager' for a busy classroom.",
+                features: ["Web Audio API integration", "Custom Glyph hardware mapping", "Calibrated decibel thresholds for visual alerts"],
+                repo: "#",
+                live: "#"
+            },
+            {
+                id: 3,
+                title: 'CLASSROOM OS',
+                category: 'Productivity',
+                description: 'A custom framework featuring a Markdown-based slide generator, allowing for rapid deployment of instructional materials directly from an iPad.',
+                iconName: 'book-open',
+                stats: ['Markdown', 'Vite', 'EduTech'],
+                fullDetails: "Traditional slide decks are heavy and lock you into specific proprietary ecosystems. Classroom OS is a lightweight, Vite-powered framework where lessons are written purely in Markdown. The app parses the Markdown into a beautiful, responsive presentation layout. Because it's entirely text-based, I can edit and deploy new lessons directly from an SSH terminal on my iPad.",
+                features: ["Instant Markdown-to-Slide parsing", "Syntax highlighting for code blocks", "Extremely low bandwidth overhead"],
+                repo: "#",
+                live: "#"
+            }
+        ];
+
+        // --- TYPEWRITER EFFECT ---
+        const terminalText = `> Initializing sequence...
+> Loading Andrew_Hogan.profile
+> Modules: [Science, Code, Music]
+> Establishing SSH tunnel to iPad... OK.
+> Connecting to Firebase... OK.
+> SYSTEM READY.`;
+        const textElement = document.getElementById('typewriter-text');
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < terminalText.length) {
+                textElement.innerHTML += terminalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 30);
+            }
+        }
+        
+        // --- LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start Typewriter
+            typeWriter();
+
+            // Render Projects
+            const grid = document.getElementById('project-grid');
+            
+            PROJECTS.forEach(project => {
+                const statsHtml = project.stats.slice(0, 2).map(stat => 
+                    `<span class="text-[10px] uppercase font-mono tracking-wider bg-neutral-900 text-neutral-300 px-2 py-1 rounded-sm">${stat}</span>`
+                ).join('');
+
+                const cardHtml = `
+                    <div onclick="openProjectModal(${project.id})" class="group cursor-pointer border border-neutral-800 bg-black p-6 hover:border-red-500 transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-full hover:-translate-y-1 shadow-lg hover:shadow-red-500/10">
+                        <div class="absolute top-2 right-2 flex gap-1 opacity-20 group-hover:opacity-100 transition-opacity">
+                            <div class="w-1 h-1 bg-red-500 rounded-full"></div>
+                            <div class="w-1 h-1 bg-red-500 rounded-full"></div>
+                            <div class="w-1 h-1 bg-red-500 rounded-full"></div>
+                        </div>
+                        <div>
+                            <div class="text-red-500 mb-4"><i data-lucide="${project.iconName}" class="w-6 h-6"></i></div>
+                            <h3 class="text-xl font-bold tracking-tight text-white mb-1 uppercase font-mono">${project.title}</h3>
+                            <p class="text-xs text-neutral-500 font-mono mb-4 uppercase">${project.category}</p>
+                            <p class="text-neutral-400 text-sm leading-relaxed mb-6">${project.description}</p>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-neutral-800 flex flex-wrap gap-2 items-center justify-between">
+                            <div class="flex flex-wrap gap-2">${statsHtml}</div>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-600 group-hover:text-red-500 transition-colors"></i>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+
+            // Initialize Icons
+            lucide.createIcons();
+
+            // Glitch Effect on Logo
+            const logo = document.getElementById('nav-logo');
+            logo.addEventListener('mouseenter', () => {
+                document.body.classList.add('glitch-active');
+                setTimeout(() => document.body.classList.remove('glitch-active'), 200);
+            });
+
+            // Form Submit Mock
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert("Terminal message transmitted! (This is a frontend simulation)");
+                closeModals();
+            });
+        });
+
+        // --- MODAL MANAGEMENT ---
+        const projectModal = document.getElementById('project-modal');
+        const contactModal = document.getElementById('contact-modal');
+
+        function openProjectModal(id) {
+            const project = PROJECTS.find(p => p.id === id);
+            if (!project) return;
+
+            // Populate data
+            document.getElementById('pm-icon').setAttribute('data-lucide', project.iconName);
+            document.getElementById('pm-category').innerText = project.category;
+            document.getElementById('pm-title').innerText = project.title;
+            document.getElementById('pm-desc').innerText = project.description;
+            document.getElementById('pm-full').innerText = project.fullDetails;
+            document.getElementById('pm-repo').href = project.repo;
+            document.getElementById('pm-live').href = project.live;
+
+            // Populate arrays
+            document.getElementById('pm-stats').innerHTML = project.stats.map(stat => 
+                `<li class="text-neutral-400 font-mono text-sm flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span> ${stat}
+                </li>`
+            ).join('');
+
+            document.getElementById('pm-features').innerHTML = project.features.map(feature => 
+                `<li class="text-neutral-400 text-sm leading-tight border-l border-neutral-800 pl-3">${feature}</li>`
+            ).join('');
+
+            // Re-render icons inside modal since we changed the data-lucide attribute
+            lucide.createIcons();
+
+            // Show modal
+            projectModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Lock scroll
+        }
+
+        function openContactModal() {
+            contactModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModals() {
+            projectModal.classList.add('hidden');
+            contactModal.classList.add('hidden');
+            document.body.style.overflow = ''; // Unlock scroll
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModals();
+        });
+
+    </script>
+</body>
+</html>
+
+
