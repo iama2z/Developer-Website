@@ -83,6 +83,18 @@
         .modal-content-slide {
             animation: slideUp 0.2s ease-out forwards;
         }
+
+        /* Under Construction Toast */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        #uc-toast {
+            animation: toastIn 0.2s ease-out forwards;
+        }
+        #uc-toast.hidden {
+            display: none;
+        }
     </style>
 </head>
 <body id="top" class="transition-transform duration-75">
@@ -229,7 +241,7 @@
             </div>
             <div class="flex flex-wrap justify-center gap-6 font-mono text-sm">
                 <a href="https://github.com" target="_blank" rel="noreferrer" class="text-neutral-500 hover:text-white transition-colors">GitHub</a>
-                <a href="#" class="text-neutral-500 hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" onclick="showUnderConstruction(event)" class="text-neutral-500 hover:text-white transition-colors">LinkedIn</a>
                 <button onclick="openContactModal()" class="text-red-500 hover:text-red-400 transition-colors underline decoration-red-500/30 underline-offset-4">
                     Init Contact
                 </button>
@@ -346,6 +358,12 @@
                 </form>
             </div>
         </div>
+    </div>
+
+    <!-- Under Construction Toast -->
+    <div id="uc-toast" class="hidden fixed bottom-6 right-6 z-[100] bg-neutral-900 border border-red-500 px-5 py-3 font-mono text-sm text-white shadow-lg shadow-red-500/10 flex items-center gap-3">
+        <i data-lucide="wrench" class="w-4 h-4 text-red-500 shrink-0"></i>
+        <span>Under construction! Check back later.</span>
     </div>
 
     <!-- Scripts -->
@@ -475,8 +493,14 @@
             document.getElementById('pm-title').innerText = project.title;
             document.getElementById('pm-desc').innerText = project.description;
             document.getElementById('pm-full').innerText = project.fullDetails;
-            document.getElementById('pm-repo').href = project.repo;
-            document.getElementById('pm-live').href = project.live;
+
+            const repoLink = document.getElementById('pm-repo');
+            repoLink.href = project.repo;
+            repoLink.onclick = project.repo === '#' ? showUnderConstruction : null;
+
+            const liveLink = document.getElementById('pm-live');
+            liveLink.href = project.live;
+            liveLink.onclick = project.live === '#' ? showUnderConstruction : null;
 
             // Populate arrays
             document.getElementById('pm-stats').innerHTML = project.stats.map(stat => 
@@ -512,6 +536,17 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeModals();
         });
+
+        // --- UNDER CONSTRUCTION TOAST ---
+        let ucToastTimer = null;
+        function showUnderConstruction(e) {
+            if (e) e.preventDefault();
+            const toast = document.getElementById('uc-toast');
+            toast.classList.remove('hidden');
+            clearTimeout(ucToastTimer);
+            ucToastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+            return false;
+        }
 
     </script>
 </body>
